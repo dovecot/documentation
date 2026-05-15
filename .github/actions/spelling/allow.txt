@@ -46,6 +46,7 @@ postgres
 retpoline
 retuns
 rfill
+sess
 sls
 sni
 spnego
