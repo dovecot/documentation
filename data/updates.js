@@ -245,6 +245,7 @@ export const updates = {
 	settings_pop3c_authzid_default_changed: '2.4.6',
 	settings_pop3c_credentials_renamed: '2.4.6',
 	settings_pop3c_ssl_verify_renamed: '2.4.6',
+	settings_service_process_active_limit_added: '2.4.6',
 	settings_service_reuse_port_added: '2.4.4',
 	settings_service_type_client_added: '2.4.6',
 	settings_sieve_max_cpu_time_changed: '2.4.5',
