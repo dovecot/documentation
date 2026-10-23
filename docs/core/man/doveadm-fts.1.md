@@ -22,8 +22,6 @@ This command uses by default the output formatter **flow** (without the
 
 ## OPTIONS
 
-<!-- @include: include/option-A.inc -->
-
 <!-- @include: include/option-F-file.inc -->
 
 <!-- @include: include/option-no-userdb-lookup.inc -->
@@ -50,7 +48,7 @@ This command uses by default the output formatter **flow** (without the
 ### fts expand
 
 **doveadm** [*GLOBAL OPTIONS*] fts expand
-  [**-u** *user* | **-A** | **-F** *file* | **\-\-no-userdb-lookup**]
+  [**-u** *user* | **-F** *file* | **\-\-no-userdb-lookup**]
   [**-S** *socket_path*] *search_query*
 
 Expands the given search query using the full text search backend for the
@@ -59,7 +57,7 @@ user. Prints the expanded search query as a single line.
 ### fts lookup
 
 **doveadm** [*GLOBAL OPTIONS*] fts lookup
-  [**-u** *user* | **-A** | **-F** *file* | **\-\-no-userdb-lookup**]
+  [**-u** *user* | **-F** *file* | **\-\-no-userdb-lookup**]
   [**-S** *socket_path*] *search_query*
 
 Search mailboxes using the full text search backend. Prints the mailbox name
@@ -69,7 +67,7 @@ for each mailbox.
 ### fts optimize
 
 **doveadm** [*GLOBAL OPTIONS*] fts optimize
-  [**-u** *user* | **-A** | **-F** *file* | **\-\-no-userdb-lookup**]
+  [**-u** *user* | **-F** *file* | **\-\-no-userdb-lookup**]
   [**-S** *socket_path*] [*namespace*]
 
 Optimize the full text search index. This is also done automatically by
@@ -78,7 +76,7 @@ the full text search engines, but this enforces it to happen.
 ### fts rescan
 
 **doveadm** [*GLOBAL OPTIONS*] fts rescan
-  [**-u** *user* | **-A** | **-F** *file* | **\-\-no-userdb-lookup**]
+  [**-u** *user* | **-F** *file* | **\-\-no-userdb-lookup**]
   [**-S** *socket_path*] [*namespace*]
 
 Scan what mails exist in the full text search index and compare those to
@@ -91,7 +89,7 @@ delete all the FTS indexes. This may change in the future versions.
 ### fts tokenize
 
 **doveadm** [*GLOBAL OPTIONS*] fts tokenize
-  [**-u** *user* | **-A** | **-F** *file* | **\-\-no-userdb-lookup**]
+  [**-u** *user* | **-F** *file* | **\-\-no-userdb-lookup**]
   [**-S** *socket_path*] [**-l** *language*] *text* ...
 
 Tokenize the specified text using the FTS tokenizer and filter configured for
