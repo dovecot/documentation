@@ -7188,6 +7188,24 @@ connection before trying the next IP in parallel. \`0\` = wait until current
 connection attempt finishes.`
 	},
 
+	http_client_trace_context: {
+		tags: [ 'http', 'http_client' ],
+		values: setting_types.BOOLEAN,
+		default: 'no',
+		added: {
+			trace_context_added: false,
+		},
+		seealso: [ '[[link,event_export_opentelemetry]]' ],
+		text: `
+Send a W3C \`traceparent\` header with each request, carrying the trace id
+and span id of the event the request was made under. A request that sets its
+own \`traceparent\` header keeps it. Requests made under an event without a
+trace id or a span id carry no header.
+
+The header lets the receiving service continue the same trace. It also
+reveals the trace id to the server, so enable it only for servers you trust.`
+	},
+
 	http_client_user_agent: {
 		advanced: true,
 		tags: [ 'http', 'http_client' ],
@@ -8806,6 +8824,15 @@ and authentication checks.
 Client connections from trusted networks are also treated as secured unless
 [[setting,ssl,required]]. Plaintext authentication is always allowed for
 [[link,secured_connections]] ([[setting,auth_allow_cleartext]] is ignored).
+
+[[added,trace_context_added]] The trace context sent by a trusted client is
+used as the trace of the session: the trace id and parent span id of an IMAP,
+POP3, submission or LMTP proxy, and the W3C \`traceparent\` header of an HTTP
+request, such as a [[link,doveadm_http_api]] request. The HTTP servers read
+this setting as well, so a network that is trusted for a proxy is also trusted
+to send the \`traceparent\` header. From other addresses it is ignored. An
+entry that is not a valid network is skipped and logged once at startup; the
+other entries still apply. See [[link,event_export_opentelemetry]].
 
 Localhost connections are secured by default, but they are not
 trusted by default. If you want localhost to be trusted, it needs to be
@@ -10878,7 +10905,9 @@ together.
 
 The value \`trace_id\` always uses the trace id of the event; an event field named
 \`trace_id\` is not looked up. Sampling by \`trace_id\` keeps every event of a
-trace together. It also keeps a \`doveadm\` command whole: the command's own
+trace together, including events of other systems sharing the trace id (a
+\`traceparent\` header from a trusted network, or IMAP \`ID\` / \`XCLIENT\` from a
+trusted proxy). It also keeps a \`doveadm\` command whole: the command's own
 events have no \`session\` field, so sampling by \`session\` drops them.
 
 An event without the field, or for \`trace_id\` without a trace id, is dropped
