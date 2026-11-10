@@ -241,6 +241,36 @@ Boolean true/false depending on whether the overall authentication succeeded
 #### `policy_reject`
 Boolean true/false whether the failure was due to policy server
 
+### Telling the Requests Apart
+
+[[added,auth_policy_request_mode]]
+
+Log lines about a policy request name the request in their prefix:
+`policy(allow_before_auth): `, `policy(allow_after_auth): ` or
+`policy(report): `.
+
+The same value is in the `mode` field of the
+[[event,auth_policy_request_finished]] event, and of the
+[[event,http_request_finished]] event of the HTTP request that was sent to the
+policy server. If the request failed, [[event,auth_policy_request_finished]]
+has the `error` field set.
+
+For example, to count the policy requests and the failed ones for each of the
+three requests:
+
+```doveconf[dovecot.conf]
+metric auth_policy_requests {
+  filter = event=auth_policy_request_finished
+  group_by mode {
+  }
+}
+metric auth_policy_failures {
+  filter = event=auth_policy_request_finished AND error=*
+  group_by mode {
+  }
+}
+```
+
 ## Compatible Auth Policy Servers
 
 - [OX Abuse Shield](https://oxpedia.org/wiki/index.php?title=AppSuite:OX_Abuse_Shield)
