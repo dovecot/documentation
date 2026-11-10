@@ -295,7 +295,7 @@ Most useful for debugging authentication flow.`
 		inherit: 'auth_server_common',
 		fields: {
 			mode: `Either \`allow\` or \`report\`.`,
-			policy_result: `Value returned from policy server (number).`,
+			policy_response: `Value returned from policy server (number). Not set for \`report\` requests.`,
 		},
 		text: `
 Processing has ended for an auth policy request.
