@@ -3,6 +3,10 @@ layout: doc
 title: imap-filter-sieve
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # IMAP FILTER=SIEVE Plugin (`imap-filter-sieve`)
 
 Normally, Sieve filters can either be applied at initial mail delivery

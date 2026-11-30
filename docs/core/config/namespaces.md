@@ -8,6 +8,10 @@ dovecotlinks:
     text: "Namespaces: Hierarchy Separators"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Namespaces
 
 Dovecot supports fully configurable, hierarchical namespaces, which can use

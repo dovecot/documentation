@@ -3,6 +3,10 @@ layout: doc
 title: sieve-extprograms
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Pigeonhole Sieve Extprograms Plugin (`sieve-extprograms`)
 
 The "sieve_extprograms" plugin provides an extension to the Sieve

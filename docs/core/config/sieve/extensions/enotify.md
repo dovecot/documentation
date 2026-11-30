@@ -5,6 +5,10 @@ dovecotlinks:
   sieve_enotify: Sieve notifications extensions
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve: Extension for Notifications
 
 The Sieve enotify extension ([[rfc,5435]]) adds the `notify` action to

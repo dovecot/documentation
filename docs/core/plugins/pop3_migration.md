@@ -3,6 +3,10 @@ layout: doc
 title: pop3-migration
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # POP3 Migration Plugin (`pop3-migration`)
 
 The pop3-migration plugin is used to preserve POP3 UIDLs.

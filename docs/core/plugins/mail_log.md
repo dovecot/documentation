@@ -3,6 +3,10 @@ layout: doc
 title: mail-log
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Mail Logger Plugin (`mail-log`)
 
 This plugin can be used to log several actions done in a mail session:

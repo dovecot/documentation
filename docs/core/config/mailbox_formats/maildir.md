@@ -5,6 +5,10 @@ dovecotlinks:
   maildir: Maildir
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Maildir Mailbox Format
 
 The Maildir format debuted with the qmail server in the mid-1990s. Each

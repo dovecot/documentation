@@ -7,6 +7,10 @@ dovecotlinks:
 
 ---
 
+<script setup>
+import AuthDatabasesComponent from '@components/AuthDatabasesComponent.vue'
+</script>
+
 # Authentication Databases
 
 <AuthDatabasesComponent />

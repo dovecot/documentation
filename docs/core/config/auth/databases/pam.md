@@ -5,6 +5,10 @@ dovecotlinks:
   auth_pam: PAM authentication database
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # PAM (`pam`)
 
 This is the most common way to authenticate system users nowadays.

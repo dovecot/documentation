@@ -8,6 +8,10 @@ dovecotlinks:
     text: "Imapc: Quota"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Imapc Mailbox Format
 
 The imapc storage accesses a remote IMAP server as if it were a regular

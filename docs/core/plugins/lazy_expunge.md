@@ -10,6 +10,10 @@ dovecotlinks:
     text: preserving the folder hierarchy with lazy-expunge
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Lazy Expunge Plugin (`lazy-expunge`)
 
 The lazy expunge plugin provides a "second-chance" to recover messages that

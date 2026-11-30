@@ -5,6 +5,10 @@ dovecotlinks:
   limits: Dovecot Limits
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Dovecot Limits
 
 Dovecot contains various configurable and built-in resource limits designed to

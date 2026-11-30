@@ -14,6 +14,10 @@ dovecotlinks:
     text: "execute: Fork and Execute"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Execute Scripts
 
 Some features, e.g. [[link,welcome]] execute an external script.

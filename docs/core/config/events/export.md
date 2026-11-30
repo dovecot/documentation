@@ -14,6 +14,10 @@ dovecotlinks:
     text: "Event Export: Drivers"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Event Export
 
 ::: tip

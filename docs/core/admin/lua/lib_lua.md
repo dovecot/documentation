@@ -8,6 +8,10 @@ dovecotlinks:
     text: "lib-lua: HTTP Functions"
 ---
 
+<script setup>
+import LuaFunctionComponent from '@components/LuaFunctionComponent.vue'
+</script>
+
 # Lua: lib-lua
 
 Dovecot provides a lib-lua internal helper as part of libdovecot.so. It has

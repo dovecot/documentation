@@ -5,6 +5,10 @@ dovecotlinks:
   sieve_include: Sieve include extension
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve: Include Extension
 
 The Sieve include extension ([[rfc,6609]]) permits users to include

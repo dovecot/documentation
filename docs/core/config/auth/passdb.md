@@ -23,6 +23,10 @@ dovecotlinks:
     text: "passdb: check_client_fp Extra field"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Password Databases (`passdb`)
 
 Dovecot uses `passdb` and [[link,userdb]] as part of the authentication process.

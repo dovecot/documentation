@@ -16,6 +16,10 @@ dovecotlinks:
     text: Tokenizer Configuration
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # FTS: Full Text Search Plugin (`fts`)
 
 As the amount and importance of information stored in email messages is
