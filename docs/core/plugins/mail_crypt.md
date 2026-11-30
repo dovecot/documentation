@@ -28,6 +28,11 @@ dovecotlinks:
     text: "Mail Crypt Plugin: Converting EC key to PKEY"
 ---
 
+<script setup>
+import DoveadmComponent from '@components/DoveadmComponent.vue'
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Mail Crypt Plugin (`mail-crypt`)
 
 The mail crypt plugin is used to secure email messages stored in a Dovecot

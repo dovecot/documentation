@@ -6,6 +6,10 @@ dovecotlinks:
   sieve_virustest: Sieve virustest extension
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve: Spamtest and Virustest Extensions
 
 Using the spamtest and virustest extensions ([[rfc,5235]]), the Sieve language

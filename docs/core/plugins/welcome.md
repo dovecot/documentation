@@ -5,6 +5,10 @@ dovecotlinks:
   welcome: welcome
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Welcome Plugin (`welcome`)
 
 Call a script when the user logs in for the first time. This is specifically

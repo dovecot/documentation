@@ -43,6 +43,10 @@ dovecotlinks:
     text: Quota Status Service
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Quota Plugin (`quota`)
 
 Quota tracking and enforcing plugin.

@@ -5,6 +5,10 @@ dovecotlinks:
   sql_sqlite: SQLite Configuration
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # SQL Driver: SQLite
 
 Driver name is `sqlite`.

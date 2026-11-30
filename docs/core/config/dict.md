@@ -11,6 +11,10 @@ dovecotlinks:
     text: Redis
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Dovecot Dictionary (dict)
 
 Dovecot's lib-dict can be used to access simple key-value databases. This is

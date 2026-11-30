@@ -3,6 +3,11 @@ layout: doc
 title: fts-flatcurve
 ---
 
+<script setup>
+import EventsComponent from '@components/EventsComponent.vue'
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Dovecot Flatcurve FTS Plugin (`fts-flatcurve`)
 
 [[added,fts_flatcurve]]

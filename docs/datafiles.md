@@ -3,6 +3,11 @@ layout: doc
 title: Documentation Data
 order: 500
 ---
+
+<script setup>
+import RawDataFilesComponent from '@components/RawDataFilesComponent.vue'
+</script>
+
 # Raw Data Files
 
 This page provides download links to the raw data files used to generate the

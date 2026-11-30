@@ -3,6 +3,10 @@ layout: doc
 title: Home
 ---
 
+<script setup>
+import DovecotLogo from '@components/DovecotLogo.vue'
+</script>
+
 # Dovecot Community Edition (CE)
 
 <DovecotLogo />

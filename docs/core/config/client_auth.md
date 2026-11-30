@@ -11,6 +11,10 @@ dovecotlinks:
     text: "client authentication: channel binding"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Client Authentication
 
 [[added,settings_client_auth_added]]
