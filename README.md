@@ -180,6 +180,19 @@ Components that render other custom components must likewise import them
 directly inside their own `<script setup>` block. See the comments at the top
 of each file in `components/` for supported props.
 
+### Mermaid Diagrams
+
+Pages that contain Mermaid code blocks (directly or via `@include`) must enable
+the Mermaid renderer in their `<script setup>` block so Mermaid is loaded only
+on pages that use it:
+
+```markdown
+<script setup>
+import { useMermaid } from '@components/mermaid.js'
+useMermaid()
+</script>
+```
+
 ### Dovecot VitePress Configuration
 
 Additional configuration options required for VitePress static generation are

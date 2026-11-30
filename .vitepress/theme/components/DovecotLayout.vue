@@ -1,31 +1,13 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
-import { computed, nextTick, watch } from 'vue'
-import { createMermaidRenderer } from 'vitepress-mermaid-renderer'
+import { computed } from 'vue'
 
 import VersionDropdown from './VersionDropdown.vue'
 import VPDocAsideMeta from './VPDocAsideMeta.vue'
 
 const { site, theme, page } = useData()
 const { Layout } = DefaultTheme
-
-const initMermaid = () => {
-  if (typeof window === "undefined") return
-  const renderer = createMermaidRenderer({
-    theme: "neutral",
-  })
-  renderer.setToolbar({
-    showLanguageLabel: true,
-    downloadFormat: "png",
-    desktop: {
-      positions: { vertical: "bottom", horizontal: "right" },
-    }
-  })
-}
-
-nextTick(() => initMermaid())
-watch(() => initMermaid())
 
 const re = new RegExp("^[/][0-9.]+[/]?$")
 const prod = re.test(site._value.base)
