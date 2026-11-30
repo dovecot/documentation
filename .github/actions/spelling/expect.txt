@@ -236,7 +236,6 @@ foop
 foos
 foreverypart
 fpdb
-FROP
 fscache
 fsgid
 fsuid
@@ -368,7 +367,6 @@ letsencrypt
 LFs
 lgdb
 LHLO
-LIBADD
 libanonymous
 libbzip
 libcrammd
@@ -665,7 +663,6 @@ remotehost
 remoteprefix
 RENAMESCRIPT
 replicator
-REQ
 reqbody
 rescode
 Resnick
@@ -829,10 +826,10 @@ tmpfs
 TODOs
 tokeninfo
 toolarge
+Toolbar
 transitioning
 Troost
 tscript
-TTLs
 tuxfamily
 typedef
 tzknvtr
