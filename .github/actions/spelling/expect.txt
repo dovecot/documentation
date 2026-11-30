@@ -235,7 +235,6 @@ foop
 foos
 foreverypart
 fpdb
-FROP
 fscache
 fsgid
 fsuid
@@ -365,7 +364,6 @@ letsencrypt
 LFs
 lgdb
 LHLO
-LIBADD
 libanonymous
 libbzip
 libcrammd
@@ -821,10 +819,10 @@ TODOs
 tohdr
 tokeninfo
 toolarge
+Toolbar
 transitioning
 Troost
 tscript
-TTLs
 tuxfamily
 typedef
 tzknvtr
