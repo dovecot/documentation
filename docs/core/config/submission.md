@@ -8,6 +8,8 @@ dovecotlinks:
 
 <script setup>
 import SettingsComponent from '@components/SettingsComponent.vue'
+import { useMermaid } from '@components/mermaid.js'
+useMermaid()
 </script>
 
 # Submission Server
