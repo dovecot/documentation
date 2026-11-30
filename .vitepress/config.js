@@ -80,9 +80,6 @@ export default defineConfig({
 						if (id.startsWith(path.resolve(process.cwd(), 'lib/data'))) {
 							return 'data-chunk-' + path.basename(id, '.data.js')
 						}
-						if (id.includes('node_modules')) {
-							return 'vendor'
-						}
 					}
 				}
 			}
