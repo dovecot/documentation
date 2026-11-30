@@ -52,6 +52,10 @@ dovecotlinks:
     text: Sieve visible default script
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve Plugin (`sieve`)
 
 ## Configuration

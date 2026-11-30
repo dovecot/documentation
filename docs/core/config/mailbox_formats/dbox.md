@@ -17,6 +17,10 @@ dovecotlinks:
     text: "dbox: Migrating away from `mailbox_directory_name_legacy`"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # dbox Mailbox Format
 
 dbox is Dovecot's own high-performance mailbox format. The original version

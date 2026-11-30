@@ -5,6 +5,10 @@ dovecotlinks:
   sql_mysql: MySQL/MariaDB Configuration
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # SQL Driver: MySQL/MariaDB
 
 Driver name `mysql`.

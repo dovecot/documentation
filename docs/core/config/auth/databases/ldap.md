@@ -5,6 +5,10 @@ dovecotlinks:
   auth_ldap: LDAP authentication
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # LDAP Authentication (`ldap`)
 
 There are two ways to do LDAP authentication in [[link,passdb,passdb]]:

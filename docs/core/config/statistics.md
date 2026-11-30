@@ -20,6 +20,10 @@ dovecotlinks:
     text: "Statistics: Group By: Linear"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Statistics
 
 See [[link,summary_events]] for list of all events that can be used in

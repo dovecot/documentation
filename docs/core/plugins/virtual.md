@@ -3,6 +3,10 @@ layout: doc
 title: virtual
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Virtual Mailbox Plugin (`virtual`)
 
 This plugin allows virtual mailboxes to be created.

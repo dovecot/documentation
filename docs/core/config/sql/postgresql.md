@@ -5,6 +5,10 @@ dovecotlinks:
   sql_postgresql: PostgreSQL Configuration
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # SQL Driver: PostgreSQL
 
 Driver name is `postgresql`.

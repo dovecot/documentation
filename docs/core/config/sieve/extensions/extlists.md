@@ -5,6 +5,10 @@ dovecotlinks:
   sieve_extlists: Sieve extlists extension
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve: Extlists Extension
 
 The extlists extension ([[rfc,6134]]) enables Sieve scripts to check membership

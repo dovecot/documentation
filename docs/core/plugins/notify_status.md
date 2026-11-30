@@ -3,6 +3,10 @@ layout: doc
 title: notify-status
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Notify Status Plugin (`notify-status`)
 
 This plugin updates a [[link,dict]] with mailbox status information

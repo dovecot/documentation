@@ -1,6 +1,8 @@
 <script setup>
 import { data } from '../lib/data/doveadm.data.js'
 import { computed, ref } from 'vue'
+import DoveadmCliComponent from './DoveadmCliComponent.vue'
+import DoveadmHttpApiComponent from './DoveadmHttpApiComponent.vue'
 
 /* Properties for this component:
  * 'plugin' (string): Filter by the plugin property.
@@ -21,12 +23,12 @@ function responseClick(k) {
 
 const cliComponent = ref({})
 function cliClick(k) {
-	cliComponent.value[k] = 'DoveadmCliComponent'
+	cliComponent.value[k] = true
 }
 
 const httpComponent = ref({})
 function httpClick(k) {
-	httpComponent.value[k] = 'DoveadmHttpApiComponent'
+	httpComponent.value[k] = true
 }
 </script>
 
@@ -120,12 +122,12 @@ function httpClick(k) {
 
    <details @click.capture.once="cliClick(k)" class="details custom-block">
     <summary>CLI</summary>
-    <component v-if="cliComponent[k]" :is="cliComponent[k]" :data="v" />
+    <DoveadmCliComponent v-if="cliComponent[k]" :data="v" />
    </details>
 
    <details v-if="v.args && !v.cli_only_cmd" @click.capture.once="httpClick(k)" class="details custom-block">
     <summary v-html="data.http_api_link" />
-    <component v-if="httpComponent[k]" :is="httpComponent[k]" :data="v" />
+    <DoveadmHttpApiComponent v-if="httpComponent[k]" :data="v" />
    </details>
   </article>
  </section>

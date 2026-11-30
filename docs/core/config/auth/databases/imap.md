@@ -5,6 +5,10 @@ dovecotlinks:
   auth_imap: remote IMAP authentication database
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Authentication via Remote IMAP Server (`imap`)
 
 ## Settings

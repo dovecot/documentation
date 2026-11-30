@@ -3,6 +3,10 @@ layout: doc
 title: imap-sieve
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # IMAPSieve Plugin (`imap-sieve`)
 
 As defined in the base specification ([[rfc,5228]]), the Sieve language is

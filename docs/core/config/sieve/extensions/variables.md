@@ -5,6 +5,10 @@ dovecotlinks:
   sieve_variables: Sieve variables extension
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve: Variables Extension
 
 The Sieve variables extension ([[rfc,5229]]) adds the concept of

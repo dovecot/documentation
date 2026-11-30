@@ -15,6 +15,10 @@ dovecotlinks:
     text: "fs: Metawrap Filesystem"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Dovecot Filesystems
 
 Dovecot's `lib-fs` is a simplified API to access filesystems and databases that

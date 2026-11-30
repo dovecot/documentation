@@ -5,6 +5,10 @@ dovecotlinks:
   sieve_editheader: Sieve editheader extension
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve: Editheader Extension
 
 The editheader extension ([[rfc,5293]]) enables Sieve

@@ -14,6 +14,10 @@ dovecotlinks:
     text: mbox locking
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Mbox Mailbox Format
 
 ::: danger
