@@ -14,6 +14,10 @@ dovecotlinks:
     text: "userdb: Result Values"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # User Databases (`userdb`)
 
 Dovecot uses [[link,passdb]] and `userdb` as part of the authentication

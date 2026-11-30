@@ -6,6 +6,10 @@ dovecotlinks:
   submission_server: submission server
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Submission Server
 
 Dovecot provides an SMTP submission service, also known as a Mail

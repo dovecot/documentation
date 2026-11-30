@@ -6,6 +6,7 @@ import { dovecotMdExtend } from '../lib/markdown.js'
 import { getExcludes, lib_dirname } from '../lib/utility.js'
 import dovecotVitepressInit from '../lib/dovecot_vitepress_init.js'
 import { dovecotVitepressLlmPlugin } from '../lib/vitepress_llm.js'
+import { fileURLToPath, URL } from 'node:url'
 import path from 'path'
 import fs from 'fs'
 
@@ -93,6 +94,11 @@ export default defineConfig({
 				ignore: excludes,
 			})
 		],
+		resolve: {
+			alias: {
+				'@components': fileURLToPath(new URL('../components', import.meta.url))
+			}
+		},
 	},
 
 	ignoreDeadLinks: 'localhostLinks',

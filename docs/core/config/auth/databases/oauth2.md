@@ -5,6 +5,10 @@ dovecotlinks:
   auth_oauth2: OAuth2 Authentication Database
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Open Authentication v2.0 Database (`oauth2`)
 
 This database works with a OAuth2 ([[rfc,6749]])provider.

@@ -7,6 +7,10 @@ dovecotlinks:
     text: All Dovecot Settings
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # All Dovecot Settings
 
 ## Settings

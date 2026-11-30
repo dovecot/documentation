@@ -5,6 +5,10 @@ dovecotlinks:
   sieve_vacation: Sieve vacation extension
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve: Vacation Extension
 
 The Sieve vacation extension ([[rfc,5230]]) defines a mechanism

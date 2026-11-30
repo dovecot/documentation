@@ -7,6 +7,10 @@ dovecotlinks:
     text: All Dovecot Doveadm Commands
 ---
 
+<script setup>
+import DoveadmComponent from '@components/DoveadmComponent.vue'
+</script>
+
 # All Dovecot Doveadm Commands
 
 <DoveadmComponent />

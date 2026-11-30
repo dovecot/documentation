@@ -5,6 +5,10 @@ dovecotlinks:
   sieve_duplicate: Sieve duplicate extension
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Sieve: Duplicate Extension
 
 The duplicate extension ([[rfc,7352]]) adds a new test command

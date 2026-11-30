@@ -7,6 +7,10 @@ dovecotlinks:
     text: Compression Methods
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Mail Compression Plugin (`mail-compress`)
 
 This plugin can be used to read compressed mbox, maildir or dbox files. It

@@ -5,6 +5,10 @@ dovecotlinks:
   auth_caching: Authentication Caching
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Authentication Caching
 
 Dovecot supports caching the results of [[link,passdb]] and [[link,userdb]]
