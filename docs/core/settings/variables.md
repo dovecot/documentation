@@ -129,7 +129,7 @@ Bytes output type indicates that the output will be tagged as binary output. Sub
 | `lookup(name)` | None | String | Lookup var from table. If var is variable, the name is taken from variable's contents. Input is ignored. |
 | `lower` | String | String | Lowercases input. |
 | `md5(rounds=number, salt=string)` | Bytes | Bytes | Alias for hash with method md5. |
-| `regexp(expression, replacement)` | String | String |Performs regular expression replacement using [POSIX Extended Regular Expression syntax](https://www.gnu.org/software/findutils/manual/html_node/find_html/posix_002dextended-regular-expression-syntax.html). Supports up to 9 capture groups. |
+| `regexp(expression, replacement)` | String | String |Performs regular expression replacement using [POSIX Extended Regular Expression syntax](https://www.gnu.org/software/findutils/manual/html_node/posix_002dextended-regular-expression-syntax.html). Supports up to 9 capture groups. |
 | `reverse` | Any | Any | Reverse input bytes. |
 | `rfill(width, filler)` | Any | Any | Pads value to right with filler until length is width. Default filler is `0`. |
 | `sha1(rounds=number, salt=string)` | Bytes | Bytes | Alias for hash with method sha1. |
@@ -395,8 +395,8 @@ The following operators are supported:
 | `ge` | String greater or equal. |
 | `*` | Wildcard match (mask on value2). |
 | `!*` | Wildcard non-match (mask on value2). |
-| `~` | Regular expression match (pattern on value2, [POSIX Extended Regular Expression syntax](https://www.gnu.org/software/findutils/manual/html_node/find_html/posix_002dextended-regular-expression-syntax.html)). |
-| `!~` | String inequality (pattern on value2, [POSIX Extended Regular Expression syntax](https://www.gnu.org/software/findutils/manual/html_node/find_html/posix_002dextended-regular-expression-syntax.html)). |
+| `~` | Regular expression match (pattern on value2, [POSIX Extended Regular Expression syntax](https://www.gnu.org/software/findutils/manual/html_node/posix_002dextended-regular-expression-syntax.html)). |
+| `!~` | String inequality (pattern on value2, [POSIX Extended Regular Expression syntax](https://www.gnu.org/software/findutils/manual/html_node/posix_002dextended-regular-expression-syntax.html)). |
 
 Dovecot supports two kinds of conditional filters, the `if` and the `switch `filter.
 The difference is that `if` can be used to do single comparison, and `switch` can do multiple comparisons.
