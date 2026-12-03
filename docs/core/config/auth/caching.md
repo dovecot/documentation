@@ -3,6 +3,9 @@ layout: doc
 title: Caching
 dovecotlinks:
   auth_caching: Authentication Caching
+  auth_caching_key:
+    hash: cache-key
+    text: Authentication Cache Key
 ---
 
 # Authentication Caching
@@ -34,6 +37,41 @@ The [[doveadm,auth cache status]] command shows the number
 of cache hits and misses, hit ratio, and cache size. You can use that
 information for tuning the cache size and TTL. Pass `--reset` to clear
 the hit/miss counters after reading them.
+
+## Cache Key
+
+[[changed,auth_cache_key_changed]]
+
+Each cached lookup is stored under a cache key, which has to identify
+everything the lookup result depends on. For SQL and LDAP databases the key
+is derived automatically from the [[variable]] used in the query and in
+[[setting,passdb_fields]] / [[setting,userdb_fields]]. For
+[[link,auth_lua_initialization,Lua]] the script provides the key.
+
+- Each expression that uses a provider, e.g.
+  `%{event:local_name | default('none')}`, is added to the key as a whole,
+  including its filters.
+
+- The result variables of the database itself (`%{sql:...}`, `%{ldap:...}`,
+  `%{ldap_multi:...}`, `%{lua:...}`) are left out, because they are the
+  output of the lookup and not its input.
+
+- If the key ends up empty, the auth process fails to start when the cache
+  is enabled. This happens when the query and the fields contain only
+  constants and the result variables of the database itself.
+
+- If the key cannot be expanded for a request, the cache is not used for
+  that request. This is rare, because a variable that fails in the key
+  normally fails the lookup as well. An example is a missing event field
+  that is used only as the `default` of a result variable, such as
+  `%{sql:x | default(event:y)}`.
+
+::: warning
+Variables that change between requests reduce the usefulness of the cache.
+`%{date:...}` and `%{time:...}` split the cache by time, and
+`%{generate:...}` makes every key unique, so nothing is ever found from the
+cache.
+:::
 
 ## Settings
 
