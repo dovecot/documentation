@@ -28,6 +28,12 @@ get the `cache_key` for the userdb or passdb. These functions are called
 `auth_passdb_get_cache_key()` for passdbs and `auth_userdb_get_cache_key()` for
 userdbs.
 
+The returned string is used as the [[link,auth_caching_key]] together with
+the variables in [[setting,passdb_fields]] / [[setting,userdb_fields]]. It
+must contain at least one variable other than `%{lua:...}`, which is left out
+of the key. The functions are called only when the authentication cache is
+enabled. If the key is invalid, the auth process fails to start.
+
 The global `script_init()` function is called for all Lua scripts and can be
 used to pass arguments to the script using [[setting,lua_settings]].
 
