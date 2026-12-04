@@ -50,6 +50,10 @@ dovecotlinks:
     text: service configuration (vsz_limit)
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Service Configuration
 
 This page describes Dovecot's services comprehensively.

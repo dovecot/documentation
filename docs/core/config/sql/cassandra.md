@@ -17,6 +17,10 @@ dovecotlinks:
     text: "Cassandra: Metrics"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # SQL Driver: Cassandra
 
 Driver name `cassandra`.

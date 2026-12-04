@@ -5,6 +5,10 @@ dovecotlinks:
   last_login: Last Login
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Last Login Plugin (`last-login`)
 
 This plugin can be used to update user's last-login timestamp in a configured

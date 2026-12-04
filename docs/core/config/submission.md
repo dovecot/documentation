@@ -6,6 +6,12 @@ dovecotlinks:
   submission_server: submission server
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+import { useMermaid } from '@components/mermaid.js'
+useMermaid()
+</script>
+
 # Submission Server
 
 Dovecot provides an SMTP submission service, also known as a Mail

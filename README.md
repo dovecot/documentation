@@ -150,6 +150,49 @@ The data files live in the base `/data` directory. Each file attempts to be
 self-documenting, but they are all essentially large JSON objects. Developers
 should need to know basically no JavaScript to be able to edit the files.
 
+### Vue Components
+
+Custom Vue components live in the `components/` directory and are mapped to the
+`@components` Vite alias in `.vitepress/config.js`.
+
+Components are **not** globally registered. Globally registering them causes
+VitePress to bundle all components and their associated data into the initial
+page load. Instead, each Markdown page must explicitly import every component
+it uses in a `<script setup>` block after its frontmatter:
+
+```markdown
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+```
+
+If a page uses multiple components, place all `import` statements inside a
+single `<script setup>` block:
+
+```markdown
+<script setup>
+import EventsComponent from '@components/EventsComponent.vue'
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+```
+
+Components that render other custom components must likewise import them
+directly inside their own `<script setup>` block. See the comments at the top
+of each file in `components/` for supported props.
+
+### Mermaid Diagrams
+
+Pages that contain Mermaid code blocks (directly or via `@include`) must enable
+the Mermaid renderer in their `<script setup>` block so Mermaid is loaded only
+on pages that use it:
+
+```markdown
+<script setup>
+import { useMermaid } from '@components/mermaid.js'
+useMermaid()
+</script>
+```
+
 ### Dovecot VitePress Configuration
 
 Additional configuration options required for VitePress static generation are

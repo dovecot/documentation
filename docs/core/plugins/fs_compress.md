@@ -7,6 +7,10 @@ dovecotlinks:
     text: "Compression Plugin: fs-compress"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Compression Plugin (`fs-compress`)
 
 `fs-compress` plugin is used to wrap other data streams in a compression layer.

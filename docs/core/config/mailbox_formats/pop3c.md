@@ -5,6 +5,10 @@ dovecotlinks:
   pop3c: pop3c
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Pop3c Mailbox Format
 
 The pop3c storage accesses a remote POP3 server as if it were a regular

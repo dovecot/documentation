@@ -6,6 +6,10 @@ dovecotlinks:
   managesieve_server: ManageSieve server
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # ManageSieve Server
 
 The ManageSieve ([[rfc,5804]]) service is used to manage a user's

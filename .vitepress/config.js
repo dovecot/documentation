@@ -7,6 +7,7 @@ import { getExcludes, lib_dirname } from '../lib/utility.js'
 import dovecotVitepressInit from '../lib/dovecot_vitepress_init.js'
 import { dovecotVitepressLlmPlugin } from '../lib/vitepress_llm.js'
 import { dovecotIncludeWildcardPlugin } from '../lib/include_wildcard.js'
+import { fileURLToPath, URL } from 'node:url'
 import path from 'path'
 import fs from 'fs'
 
@@ -79,9 +80,6 @@ export default defineConfig({
 						if (id.startsWith(path.resolve(process.cwd(), 'lib/data'))) {
 							return 'data-chunk-' + path.basename(id, '.data.js')
 						}
-						if (id.includes('node_modules')) {
-							return 'vendor'
-						}
 					}
 				}
 			}
@@ -95,6 +93,11 @@ export default defineConfig({
 				ignore: excludes,
 			})
 		],
+		resolve: {
+			alias: {
+				'@components': fileURLToPath(new URL('../components', import.meta.url))
+			}
+		},
 	},
 
 	ignoreDeadLinks: 'localhostLinks',

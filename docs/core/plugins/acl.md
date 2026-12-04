@@ -20,6 +20,10 @@ dovecotlinks:
     text: ACL rights cache
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # ACL: Access Control List Plugin (`acl`)
 
 This page talks mainly about how ACLs work, for more general description of how

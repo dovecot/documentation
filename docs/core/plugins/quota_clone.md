@@ -5,6 +5,10 @@ dovecotlinks:
   quota_clone: Quota Clone
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Quota Clone Plugin (`quota-clone`)
 
 Quota clone plugin is useful when you want to store everybody's current quota

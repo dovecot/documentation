@@ -3,6 +3,10 @@ layout: doc
 title: apparmor
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # AppArmor Plugin (`apparmor`)
 
 [AppArmor](https://www.wikipedia.org/wiki/AppArmor) plugin, which

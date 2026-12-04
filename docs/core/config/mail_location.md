@@ -13,6 +13,10 @@ dovecotlinks:
     text: Mailbox Root Autodetection
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Mail Location
 
 ## Settings

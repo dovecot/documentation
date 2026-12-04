@@ -7,6 +7,10 @@ dovecotlinks:
     text: "FTS Solr: Soft Commits"
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Apache Solr FTS Plugin (`fts-solr`)
 
 [Solr](https://solr.apache.org/) is a Lucene indexing server.

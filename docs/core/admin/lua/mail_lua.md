@@ -5,6 +5,12 @@ dovecotlinks:
   lua_mail-lua: mail-lua
 ---
 
+<script setup>
+import LuaConstantComponent from '@components/LuaConstantComponent.vue'
+import LuaFunctionComponent from '@components/LuaFunctionComponent.vue'
+import LuaVariableComponent from '@components/LuaVariableComponent.vue'
+</script>
+
 # Lua: mail-lua
 
 mail-lua is a plugin that can be loaded to provide API for mail storage Lua

@@ -3,6 +3,10 @@ layout: doc
 title: trash
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Trash Plugin (`trash`)
 
 Normally, a quota exceeded error is returned if saving/copying a message would

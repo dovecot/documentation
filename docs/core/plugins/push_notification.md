@@ -8,6 +8,10 @@ dovecotlinks:
     text: Push Notification Events
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Push Notification Plugin (`push-notification`)
 
 Dovecot's Push Notification plugin implements a framework that exposes

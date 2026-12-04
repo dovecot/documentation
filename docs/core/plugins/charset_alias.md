@@ -3,6 +3,10 @@ layout: doc
 title: charset-alias
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Charset Alias Plugin (`charset-alias`)
 
 This plugin allows treating the specified source charset as a different

@@ -5,6 +5,10 @@ dovecotlinks:
   auth_passwd_file: passwd-file authentication database
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Passwd-file (`passwd-file`)
 
 This file is compatible with a normal `/etc/passwd` file, and a password file

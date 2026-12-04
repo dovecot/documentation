@@ -3,6 +3,10 @@ layout: doc
 title: imap-acl
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # IMAP ACL Plugin (`imap-acl`)
 
 This plugin implements the IMAP ACL ([[rfc,4314]]) extension.

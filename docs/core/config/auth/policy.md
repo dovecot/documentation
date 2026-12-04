@@ -11,6 +11,10 @@ dovecotlinks:
     text: Auth Policy Variables
 ---
 
+<script setup>
+import SettingsComponent from '@components/SettingsComponent.vue'
+</script>
+
 # Authentication Policy
 
 Dovecot supports interfacing with an external authentication policy server.
