@@ -7,7 +7,7 @@ name: Spell checking
 #   (in odd cases, it might actually run just to collapse a comment, but that's fairly rare)
 #   it needs `contents: write` in order to add a comment.
 #
-# `jobs.comment-pr` runs when a pull_request is made to a repository and the `jobs.spelling` job needs to make a comment
+# `jobs.comment-pr` runs when a pull_request is made from a branch of the same repository and the `jobs.spelling` job needs to make a comment
 #   or collapse a comment (in the case where it had previously made a comment and now no longer needs to show a comment)
 #   it needs `pull-requests: write` in order to manipulate those comments.
 
@@ -47,7 +47,7 @@ name: Spell checking
 # on:
 #   push:
 #     ...
-#   pull_request_target:
+#   pull_request:
 #     ...
 # jobs:
 #   # you only want the spelling job, all others should be omitted
@@ -62,7 +62,7 @@ on:
     - "**"
     tags-ignore:
     - "**"
-  pull_request_target:
+  pull_request:
     branches:
     - "**"
     types:
@@ -148,7 +148,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    if: (success() || failure()) && needs.spelling.outputs.followup && contains(github.event_name, 'pull_request')
+    if: (success() || failure()) && needs.spelling.outputs.followup && contains(github.event_name, 'pull_request') && github.event.pull_request.head.repo.full_name == github.repository
     steps:
     - name: comment
       uses: check-spelling/check-spelling@v0.0.26
