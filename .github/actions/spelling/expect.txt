@@ -76,6 +76,7 @@ bzlib
 CACERTDIR
 CANTCREAT
 CApath
+casemap
 cdb
 certbot
 changetype
