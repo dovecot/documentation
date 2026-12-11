@@ -7638,6 +7638,17 @@ name. For example \`no-sort\`, \`no-sort=display\` or \`no-quota\`.
         default.
         :::
 
+:   \`no-move\` [[added,imapc_features_no_move]]
+    :   Don't use the IMAP \`MOVE\` command. By default mails moved within
+        the same imapc storage use \`UID MOVE\` if the remote server
+        advertises the \`MOVE\` capability. A failed \`UID MOVE\` is not
+        rolled back, because the moved mails exist only in the destination
+        mailbox. With this feature, mails are instead copied and then
+        expunged.
+
+        In builds with experimental IMAP4rev2 support, a server that accepts
+        \`ENABLE IMAP4REV2\` is also assumed to support \`MOVE\`.
+
 :   \`proxyauth\`
     :   Use Sun/Oracle IMAP-server specific \`PROXYAUTH\` command to do master
         user authentication. Normally this would be done using the SASL PLAIN
