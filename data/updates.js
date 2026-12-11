@@ -18,6 +18,7 @@ export const updates = {
 	auth_mechanism_scram_sha_added: '2.4.0',
 	cassandra_log_retries_added: '2.4.0',
 	crypt_des_md5_schemes: '2.4.0',
+	auth_cache_key_changed: '2.4.6',
 	auth_client_common_secured: '2.4.0',
 	auth_imap_arg_configuration_removed: '2.4.0',
 	auth_lua_string_response_removed: '2.4.1',
