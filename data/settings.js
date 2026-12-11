@@ -1627,12 +1627,13 @@ If no matching header is found in the message, the spamtest command will
 match against \`0\`.
 
 This is a structured setting. The first part specifies the header field
-name.  Optionally, a POSIX regular expression follows the header field
-name, separated by a colon. Any white space directly following the colon is
-not part of the regular expression. If the regular expression is omitted,
-any header content is accepted and the full header value is used. When a
-regular expression is used, it must specify one match value (inside
-brackets) that yields the desired spam scanner result.
+name.  Optionally, a regular expression follows the header field name,
+separated by a colon, see [[link,sieve_regex]]. Any white space directly
+following the colon is not part of the regular expression. If the regular
+expression is omitted, any header content is accepted and the full header
+value is used. When a regular expression is used, it must specify one match
+value (inside brackets) that yields the desired spam scanner result. Only the
+first capture group is read as the match value.
 
 If the header does not match the regular expression or if no value match is
 found, the spamtest test will match against \`0\` during Sieve script
@@ -1862,12 +1863,13 @@ If no matching header is found in the message, the spamtest command will
 match against \`0\`.
 
 This is a structured setting. The first part specifies the header field
-name. Optionally, a POSIX regular expression follows the header field name,
-separated by a colon. Any white space directly following the colon is not
-part of the regular expression. If the regular expression is omitted, any
-header content is accepted and the full header value is used. When a
-regular expression is used, it must specify one match value (inside
-brackets) that yields the desired spam scanner result.
+name. Optionally, a regular expression follows the header field name,
+separated by a colon, see [[link,sieve_regex]]. Any white space directly
+following the colon is not part of the regular expression. If the regular
+expression is omitted, any header content is accepted and the full header
+value is used. When a regular expression is used, it must specify one match
+value (inside brackets) that yields the desired spam scanner result. Only the
+first capture group is read as the match value.
 
 If the header does not match the regular expression or if no value match is
 found, the spamtest test will match against \`0\` during Sieve script
