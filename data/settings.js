@@ -6999,21 +6999,21 @@ workaround identifiers are:
 		default: 'final',
 		tags: [ 'lmtp' ],
 		values: setting_types.ENUM,
-		values_enum: [ 'alternative', 'final', 'none' ],
+		values_enum: [ 'final', 'none', 'original' ],
 		text: `
 The recipient address to use for the "Delivered-To:" header and the
 relevant "Received:" header.
 
 Options:
 
-\`alternative\`
-:   Address from the RCPT TO OCRPT parameter
-
 \`final\`
 :   Address from the RCPT TO command
 
 \`none\`
-:   No address (always used for messages with multiple recipients)`
+:   No address (always used for messages with multiple recipients)
+
+\`original\`
+:   Address from the RCPT TO ORCPT parameter`
 	},
 
 	lmtp_proxy: {
