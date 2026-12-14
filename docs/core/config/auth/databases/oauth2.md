@@ -173,7 +173,7 @@ oauth2 {
   # ...
   fields {
     proxy = y
-    proxy_mech = %{mech}
+    proxy_mech = %{mechanism}
   }
 }
 ```
