@@ -125,7 +125,8 @@ events inherit. A process generates one for each unit of work it serves,
 unless the caller already sent one, and passes it on to the processes that do
 the work for it. All the events of one unit of work, including the ones of
 other processes, then have the same trace id. The id is used in
-[[link,event_export_opentelemetry]], and it ends the error lines of the log.
+[[link,event_export_opentelemetry]], and it ends the error lines of the log,
+see [[link,logging_trace_id]].
 
 The unit of work is not the process. A process that serves many users, such as
 `dict`, has a trace per request, not one for its whole lifetime.
