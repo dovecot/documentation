@@ -275,10 +275,36 @@ The span owners are:
 | `auth_request` | Authentication request in the auth process | `SERVER` |
 | `auth_client_request` | Authentication request made by a service | `CLIENT` |
 | `auth_master_request` | Userdb lookup the auth process does for a service after a successful login | `SERVER` |
+| `indexer_worker_request` | Index request in an `indexer-worker` process | `SERVER` |
+| `dict_server_lookup` | `LOOKUP` command in the dict process | `SERVER` |
+| `dict_server_iteration` | `ITERATE` command in the dict process | `SERVER` |
+| `dict_server_transaction` | Transaction in the dict process | `SERVER` |
+| `lda_delivery` | Delivery of `dovecot-lda`, which is the whole process | `INTERNAL` |
 | `smtp_server_transaction` | SMTP/LMTP server transaction | `INTERNAL` |
 | `doveadm_command` | doveadm command | `INTERNAL` for the CLI, otherwise `SERVER` |
 
 The child spans of the other events have the kind `INTERNAL`.
+
+The `Span.Event` of a dict span is the finished record:
+`dict_server_lookup_finished`, `dict_server_iteration_finished` or
+`dict_server_transaction_finished`. A transaction that is rolled back, or
+abandoned when the connection closes, has no finished record, so its
+`Span.Event` is `dict_server_transaction`, and its span is exported only if
+another record under it was exported, such as `dict_transaction_started` or
+`dict_transaction_finished`. The span of a transaction starts when `BEGIN`
+creates the transaction, so the other commands of the transaction and the
+records of the dict transaction are in it. All three dict owner spans are
+children of the span of the client when the command carried a trace context,
+and the root of a new trace otherwise. A dict command that is rejected before it reaches the
+dict produces no span.
+
+The dict spans cover the dict operation, not the database under it: the SQL or
+Cassandra queries that a dict backend makes are not spans.
+
+The `mail_delivery_started` and `mail_delivery_finished` records of
+`dovecot-lda` are child spans of the `lda_delivery` span. No record ends
+that span, so its `Span.Event` is `lda_delivery`. Its kind is `INTERNAL`,
+because the MTA runs `dovecot-lda` locally and sends no trace context.
 
 The `auth_master_request` span is a child of the span that did the login, such
 as `login_client`.
@@ -359,6 +385,12 @@ on, with the span id of the sender as the parent of the receiving span:
   auth process starts a new trace for a request that arrives without one.
 * auth process to its worker processes: the worker spans are children of the
   `auth_request` span.
+* services to the dict process: the `trace_id` and `parent_span_id` fields of
+  the `LOOKUP`, `ITERATE` and `BEGIN` commands of the dict protocol. The dict
+  process starts a new trace for a command that has none.
+* mail processes and `doveadm index -q` to the indexer process, and the
+  indexer to `indexer-worker`: the `trace_id` and `parent_span_id` fields of
+  the request. The worker starts a new trace for a request that has none.
 * IMAP hibernation: imap gives imap-hibernate the trace id and the id of the
   `imap_client` span, and imap-hibernate hands them back when the client is
   unhibernated. The resumed `imap_client` span is a child of the hibernated
