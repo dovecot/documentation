@@ -2068,6 +2068,12 @@ characters and no control characters.
 			remote_ip: `Remote IP address.`,
 			remote_port: `Remote port.`,
 			user: `Full username.`,
+			session: {
+				added: {
+					events_trace_context_added: false,
+				},
+				text: `Session ID.`,
+			},
 			service: {
 				removed: {
 					events_pre_login_client_service_removed: false,
