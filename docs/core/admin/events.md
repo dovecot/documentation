@@ -3,6 +3,9 @@ layout: doc
 title: Events Design
 dovecotlinks:
   event_design: Events Design
+  event_design_trace_ids:
+    hash: trace-ids
+    text: "Events Design: Trace Ids"
 ---
 
 # Events Design
@@ -114,3 +117,33 @@ The fields can be used for various purposes:
     `net_out_bytes` fields, statistics can globally track how much network
     traffic Dovecot is doing from its own point of view, regardless of whether
     it's HTTP traffic or IMAP traffic or something else.
+
+## Trace Ids
+
+[[added,trace_context_added]] An event can have a trace id, which its child
+events inherit. A process generates one for each unit of work it serves,
+unless the caller already sent one, and passes it on to the processes that do
+the work for it. All the events of one unit of work, including the ones of
+other processes, then have the same trace id. The id is used in
+[[link,event_export_opentelemetry]], and it ends the error lines of the log,
+see [[link,logging_trace_id]].
+
+The unit of work is not the process. A process that serves many users, such as
+`dict`, has a trace per request, not one for its whole lifetime.
+
+| Process | Trace |
+| ------- | ----- |
+| `imap-login`, `pop3-login`, `submission-login`, `managesieve-login` | One per client connection. A trace id sent by a trusted proxy is used instead. |
+| `imap`, `pop3`, `submission` | One per client session. It continues the trace of the login process. |
+| `lmtp` | One per client connection. A trace id sent by a trusted proxy is used instead. |
+| `dovecot-lda` | One per delivery, which is the whole process. The delivery is also a span, see [[link,event_export_opentelemetry_spans]]. |
+| `auth` | One per authentication request and userdb lookup. It continues the trace of the service that made the request, and starts a new one for a request that has none. |
+| `auth-worker` | Continues the trace of the auth request. |
+| `dict` | One per `LOOKUP`, per `ITERATE` and per transaction. It continues the trace of the client, and starts a new one for a command that has none. `LOOKUP`, `ITERATE` and a transaction are spans too, see [[link,event_export_opentelemetry_spans]]. |
+| `indexer` | None of its own. A request keeps the trace of the first request for the mailbox, and passes it to the worker. |
+| `indexer-worker` | One per index request. It continues the trace of the requester, and starts a new one for a request that has none. |
+| `imap-hibernate` | None of its own. It keeps the trace of a hibernated client and gives it back when the client is unhibernated. |
+| `doveadm` | One per command, both on the command line and in `doveadm-server`. |
+| `master`, `config`, `log` | Never. |
+| `stats` | Never. An error it logs while handling an event sent from an IMAP command or an indexer-worker request has the trace id of that request. |
+| `anvil`, `dns-client`, `imap-urlauth`, `imap-urlauth-worker`, `quota-status`, `script`, `script-login`, `rawlog`, `managesieve` | No trace id is generated. |
