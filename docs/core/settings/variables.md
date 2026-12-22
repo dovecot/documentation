@@ -104,7 +104,7 @@ Bytes output type indicates that the output will be tagged as binary output. Sub
 | `base64(pad=boolean, url=boolean)` | Bytes | String | Base64 encode given input, defaults to pad and not url scheme. |
 | `benumber` | Bytes | Number | Convert big-endian encoded input into a number. |
 | `concat(any, any...)` | Bytes | Bytes | Concatenates input with value(s). Numbers are coerced to strings. Input is optional. |
-| `date(format, tz=string)` | Number | String | Format a UNIX timestamp using [`strftime(3)`](https://man7.org/linux/man-pages/man3/strftime.3.html) `format`. The input may be a plain seconds value or the `<seconds>.<nanoseconds>` form produced by the [`time:unix`](#time-variables) provider; any fractional part is ignored. `tz` selects the timezone used to break the timestamp into calendar fields: `utc` (alias `gmt`, the default) or `local`. [[added,variables_timestamp_added]] |
+| `date(format, tz=string)` | Number | String | Format a UNIX timestamp using [`strftime(3)`](https://man7.org/linux/man-pages/man3/strftime.3.html) `format`. The input may be a plain seconds value or the `<seconds>.<nanoseconds>` form produced by the [`time:unix`](#time-variables) provider; any fractional part is ignored. `tz` selects the timezone used to break the timestamp into calendar fields: `utc` (alias `gmt`, the default) or `local`. Fails if the timestamp is out of range or the result is too long (tens of kilobytes). [[added,variables_timestamp_added]] |
 | `decrypt(key=bytes, iv=bytes, raw=boolean, algorithm=string)` | Any | Any | Decrypts given input, see [cryptography support](#cryptography-support). |
 | `decrypt(key=string, salt=string, rounds=number, raw=boolean, hash=string, algorithm=string)` | Any | Any | Decrypts given input, see [cryptography support](#cryptography-support). |
 | `default(value)` | String | String | Replace empty or missing input with value. Clears missing variable error. If no value is provided, empty string is used. |
@@ -114,16 +114,16 @@ Bytes output type indicates that the output will be tagged as binary output. Sub
 | `epoch(unit=string)` | Number | Number | Convert a UNIX timestamp into an integer in the requested `unit`: `s` (seconds, the default), `ms` (milliseconds), `us` (microseconds) or `ns` (nanoseconds). The input may be a plain seconds value or the `<seconds>.<nanoseconds>` form produced by the [`time:unix`](#time-variables) provider. The output never contains a decimal point. [[added,variables_timestamp_added]] |
 | `escape` | String | String | Apply the configured escape function to the input. Returns an error if no escape function is configured. This filter is intended to be used with `safe` filter, when used without, the output is escaped again at output time (double-escaped). [[added,variables_escape_added]] |
 | `from_epoch(unit=string)` | Number | Number | Inverse of `epoch`: convert an integer UNIX timestamp expressed in `unit` (`s`, `ms`, `us` or `ns`, default `s`) into the canonical `<seconds>.<nanoseconds>` form produced by the [`time:unix`](#time-variables) provider. Useful for feeding millisecond/nanosecond timestamps from external input into the `date` filter. [[added,variables_timestamp_added]] |
-| `hash(method, rounds=number, salt=string)` | Bytes | Bytes | Returns raw hash from input using given hash method. Rounds and salt are optional. |
+| `hash(method, rounds=number, salt=string)` | Bytes | Bytes | Returns raw hash from input using given hash method. Rounds and salt are optional. `rounds` must be at least 1. |
 | `hexlify(width)` | Bytes | String | Convert bytes into hex with optional width, truncates or pads up to width. |
 | `hex(width)` | Number | Number | Convert base-10 number to base-16 number. If width is specified the result is truncated or padded with 0 to width. Negative width is applied after number. |
 | `if(left, operator, right, true, false)` | String | String | Evaluates given comparison and returns true or false value. See [conditionals](#conditionals). |
 | `if(operator, right, true, false)` | String | String | Evaluates given comparison against input value and retuns true or false value. |
 | `index(separator, nth)` | String | String | Returns nth element from separator separated string. Zero based. Negative values are looked relative to end of list. |
-| `iso8601(tz=string)` | Number | String | Format a UNIX timestamp as an ISO 8601 / RFC 3339 date-time string, e.g. `2025-06-08T10:40:00Z`. The input may be a plain seconds value or the `<seconds>.<nanoseconds>` form from the [`time:unix`](#time-variables) provider; any fractional part is ignored. `tz` is `utc` (alias `gmt`, the default), which uses the `Z` suffix, or `local`, which uses a `+HH:MM`/`-HH:MM` offset. [[added,variables_timestamp_added]] |
+| `iso8601(tz=string)` | Number | String | Format a UNIX timestamp as an ISO 8601 / RFC 3339 date-time string, e.g. `2025-06-08T10:40:00Z`. The input may be a plain seconds value or the `<seconds>.<nanoseconds>` form from the [`time:unix`](#time-variables) provider; any fractional part is ignored. `tz` is `utc` (alias `gmt`, the default), which uses the `Z` suffix, or `local`, which uses a `+HH:MM`/`-HH:MM` offset. Fails if the timestamp is out of range. [[added,variables_timestamp_added]] |
 | `ldap_dn` | String | String | Converts any `.` into `,dc=`. For example `domain.com` converts into `domain,dc=com`. |
 | `lenumber` | Bytes | Number | Convert little-endian encoded input into a number. |
-| `lfill(width, filler)` | Any | Any | Pads value from left with filler until length is width. Default filler is `0`. |
+| `lfill(width, filler)` | Any | Any | Pads value from left with filler until length is width. Default filler is `0`. An empty filler is an error. |
 | `list(separator)` | String | String | Converts tab-escaped list into separator separated list. There is no escaping if the value already contains the separator. Defaults to `,`. |
 | `literal(string)` | None | String | Expands into literally the value. If variable is used, works like lookup. Input is ignored. |
 | `lookup(name)` | None | String | Lookup var from table. If var is variable, the name is taken from variable's contents. Input is ignored. |
@@ -131,7 +131,7 @@ Bytes output type indicates that the output will be tagged as binary output. Sub
 | `md5(rounds=number, salt=string)` | Bytes | Bytes | Alias for hash with method md5. |
 | `regexp(expression, replacement)` | String | String | Replaces the first match of the pattern in the input, see [[link,settings_regex]]. |
 | `reverse` | Any | Any | Reverse input bytes. |
-| `rfill(width, filler)` | Any | Any | Pads value to right with filler until length is width. Default filler is `0`. |
+| `rfill(width, filler)` | Any | Any | Pads value to right with filler until length is width. Default filler is `0`. An empty filler is an error. |
 | `sha1(rounds=number, salt=string)` | Bytes | Bytes | Alias for hash with method sha1. |
 | `sha256(rounds=number, salt=string)` | Bytes | Bytes | Alias for hash with method sha256. |
 | `sha384(rounds=number, salt=string)` | Bytes | Bytes | Alias for hash with method sha384. |
@@ -146,7 +146,7 @@ Bytes output type indicates that the output will be tagged as binary output. Sub
 | `unhexlify` | String | Bytes | Convert hex encoded input into bytes. |
 | `upper` | String | String | Uppercases input. |
 | `username` | String | String | Provides user part of user@domain value. |
-| `safe` | String | String | Don't escape the output of the whole pipeline. This must always be the last filter in the pipeline. This is mainly intended for [[setting,ldap_base]] when the DN comes from a variable. [[added,variables_safe_added]] |
+| `safe` | String | String | Don't escape the output of the whole pipeline. This must always be the last filter in the pipeline. If there is no value, because the variable is missing or an earlier filter failed, that error is returned. This is mainly intended for [[setting,ldap_base]] when the DN comes from a variable. [[added,variables_safe_added]] |
 
 ## Global providers
 
@@ -430,7 +430,7 @@ postmaster@%{switch(userdb:tenant, 'eq', 'one', '@one.com', 'two', '@two.com', u
 | iv                 | Initialization vector.                                                          |
 | salt               | Salt to use in PBKDF2 algorithm.                                                |
 | hash               | Hash to use in PBKDF2. Defaults to `sha256`.                                    |
-| rounds             | Number of rounds to use in PBKDF2. Defaults to 10 000.                          |
+| rounds             | Number of rounds to use in PBKDF2. Defaults to 10 000, maximum 1 000 000.       |
 | algorithm          | Encryption algorithm. Expects OpenSSL naming. Defaults to `aes-256-cbc`.        |
 | raw                | When set to 1, will return encrypted result in raw output format. Default is 0. |
 
@@ -449,6 +449,7 @@ so it must be always provided.
 Dovecot supports structured encrypted data.
 If initialization vector is directly provided, the output syntax is `iv$data$`.
 With salt based keying material generation, the format is `s=salt,r=rounds$data$`.
+The output is text, also when the input is binary.
 
 ### Raw output format
 
