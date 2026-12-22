@@ -43,6 +43,7 @@ plugins
 postgre
 Postgre
 postgres
+RDNs
 retpoline
 retuns
 rfill
