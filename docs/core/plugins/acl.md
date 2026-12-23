@@ -15,6 +15,9 @@ dovecotlinks:
   acl_inheritance:
     hash: acl-inheritance-and-default-acls
     text: ACL Inheritance
+  acl_revoking_rights:
+    hash: revoking-rights
+    text: Revoking Rights
   acl_rights_cache:
     hash: rights-cache
     text: ACL rights cache
@@ -391,6 +394,24 @@ configured ACLs override the rights of the same identifier in the file.
 
 Set [[setting,acl_globals_only,yes]] if `dovecot-acl` files are not used at
 all. This skips looking for them and saves disk I/O.
+
+## Revoking Rights
+
+Revoking a right in a `dovecot-acl` file, for example with IMAP SETACL or
+DELETEACL, doesn't necessarily take effect immediately in sessions that are
+already connected:
+
+* Rights that are checked for each operation, for example `t` when setting the
+  \Deleted flag or `e` when expunging, can stay in effect for up to
+  [[setting,acl_cache_ttl]].
+* The read right (`r`) is checked only when the mailbox is opened. Regardless of
+  [[setting,acl_cache_ttl]], a session that has the mailbox selected can keep
+  reading it, including mails delivered after the change, until it closes the
+  mailbox or disconnects.
+
+To cut off reading, revoke the right first and then disconnect the user's
+sessions with [[doveadm,kick]]. In the opposite order the client could reconnect
+and open the mailbox again before the right is revoked.
 
 ## Rights Cache
 
