@@ -2238,8 +2238,18 @@ should use [[setting,acl]] instead.`
 		plugin: 'acl',
 		values: setting_types.TIME,
 		text: `
-How long to cache the ACLs read from \`dovecot-acl\` files. Set to \`0\` to
-re-read the files on every lookup.`
+How long to cache the ACLs read from \`dovecot-acl\` files. After this time the
+next rights lookup checks the file with a stat() call and re-reads it only if
+it has changed.
+
+Rights that are checked for each operation, for example \`t\` and \`e\`, can stay
+in effect for up to this time after they are revoked with IMAP SETACL or
+DELETEACL, in other sessions that have already resolved them. Set to \`0\` to
+make revoking these rights take effect immediately, at the cost of a stat() call
+on every rights lookup, which can be expensive on shared filesystems.
+
+This setting doesn't limit how long a session can keep reading a mailbox it has
+already opened, see [[link,acl_revoking_rights]].`
 	},
 
 	acl_defaults_from_inbox: {
