@@ -108,6 +108,7 @@ export const updates = {
 	settings_auth_cache_ttl_changed: '2.4.6',
 	settings_auth_debug_passwords_changed: '2.4.6',
 	settings_auth_sql_bind_params_changed: '2.4.6',
+	settings_auth_master_socket_path_changed: '2.4.6',
 	settings_cassandra_cluster_settings_added: '2.4.6',
 	settings_cassandra_logged_batches_added: '2.4.6',
 	service_shutdown_clients_changed: '2.4.6',
