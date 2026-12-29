@@ -77,11 +77,41 @@ fts flatcurve {
 
 ## Data Storage
 
-Xapian search data is stored separately for each mailbox.
+Xapian search data is stored separately for each mailbox under an
+`fts-flatcurve` directory in the mailbox's index directory (configured via
+[[setting,mail_index_path]]). The Xapian library manages all index data files
+in that directory; Dovecot only creates a transient `flatcurve-lock` file
+there (or under [[setting,mail_volatile_path]], if configured).
 
-The data is stored under a 'fts-flatcurve' directory in the Dovecot index
-file location for the mailbox.  The Xapian library is responsible for all
-data stored in that directory - no Dovecot code directly writes to any file.
+### Locking
+
+Both Xapian (via its per-shard `flintlock` files) and `fts-flatcurve` (via
+`flatcurve-lock`) always use POSIX `fcntl` locking. The Dovecot
+[[setting,lock_method]] setting is ignored by `fts-flatcurve`.
+
+### Using with NFS
+
+`fts-flatcurve` works on [[link,nfs]] when the index mount satisfies the
+following requirements:
+
+* Follow Dovecot's [[link,nfs]] requirements, especially ensuring each user is
+  accessed by only one server at a time. Users can move between backends
+  without re-indexing, but concurrent writes from multiple hosts to the same
+  mailbox's Xapian shards are not supported and can corrupt the index.
+* The NFS mount storing the index directory (`[[setting,mail_index_path]]`)
+  must support `fcntl` locking:
+  * **NFSv4** (built-in locking) or **NFSv3 with `lockd`/`statd`** enabled on
+    both client and server.
+  * **NFSv3 mounted with `nolock` / `local_lock=all`** works when users are
+    strictly pinned to a single backend at a time. Because locks are enforced
+    locally only, accidental simultaneous access from multiple hosts carries
+    the same corruption risk noted in [[link,nfs]].
+  * **NFSv3 without `lockd` (and without `nolock`)** is not supported:
+    `fcntl()` fails with `ENOLCK` and Xapian write operations will fail.
+* Setting [[setting,mail_volatile_path]] moves `flatcurve-lock` off NFS to
+  local storage (such as tmpfs), but Xapian's per-shard `flintlock` files
+  remain inside the `fts-flatcurve` directory on NFS and still require working
+  `fcntl` locking on that mount.
 
 ## Logging/Events
 

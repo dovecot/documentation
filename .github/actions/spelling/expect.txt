@@ -145,7 +145,6 @@ dentries
 descrypt
 DESTNAME
 destuser
-dextended
 DHd
 Dhesi
 dirnamename
@@ -227,7 +226,6 @@ FETCHs
 fgrep
 fieldstr
 fileinto
-findutils
 firewalls
 firstsaved
 flatcurve
@@ -565,7 +563,6 @@ nullok
 nuls
 oauthbearer
 obox
-OCRPT
 offenburg
 OIDC
 olc
@@ -756,6 +753,7 @@ sqluser
 SSHA
 ssldir
 stackbuf
+statd
 STATEDIR
 staticbuf
 staticdb
