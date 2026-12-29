@@ -27,6 +27,7 @@ export const updates = {
 	auth_oauth2_no_passdb_changed: '2.4.0',
 	auth_policy_fail_type: '2.4.0',
 	auth_policy_reject: '2.4.0',
+	auth_policy_request_mode: '2.4.6',
 	auth_protocol_handshake_changed: '2.4.0',
 	auth_server_common_secured: '2.4.0',
 	auth_sql_workers_changed: '2.4.1',
@@ -158,6 +159,8 @@ export const updates = {
 
 	events_auth_client_common_protocol_added: '2.4.0',
 	events_auth_client_common_service_removed: '2.4.0',
+	events_auth_policy_request_finished_error_added: '2.4.6',
+	events_auth_policy_request_finished_mode_changed: '2.4.6',
 	events_auth_server_common_protocol_added: '2.4.0',
 	events_auth_server_common_service_removed: '2.4.0',
 	events_auth_server_passdb_passdb_changed: '2.4.0',

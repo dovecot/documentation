@@ -294,13 +294,31 @@ Most useful for debugging authentication flow.`
 		root: 'auth',
 		inherit: 'auth_server_common',
 		fields: {
-			mode: `Either \`allow\` or \`report\`.`,
-			policy_result: `Value returned from policy server (number).`,
+			mode: {
+				changed: {
+					events_auth_policy_request_finished_mode_changed: `
+Both allow requests previously had the mode \`allow\`.`,
+				},
+				text: `
+The request that was sent:
+
+* \`allow_before_auth\`: allow request before the passdb lookup
+* \`allow_after_auth\`: allow request after a successful passdb lookup
+* \`report\`: report request at the end of authentication`,
+			},
+			policy_response: `Value returned from policy server (number). Not set for \`report\` requests.`,
+			error: {
+				added: {
+					events_auth_policy_request_finished_error_added: false,
+				},
+				text: `Error message, if the request failed or the response of the policy server could not be used. \`policy_response\` is then the fallback result: \`0\`, or \`-1\` with [[setting,auth_policy_reject_on_fail,yes]].`,
+			},
 		},
 		text: `
 Processing has ended for an auth policy request.
 
-Most useful for debugging authentication flow.`
+Most useful for debugging authentication flow, and for counting failed
+requests to the policy server per \`mode\`.`
 	},
 
 	auth_worker_request_finished: {
