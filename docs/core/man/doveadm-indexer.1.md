@@ -27,6 +27,8 @@ dovecotComponent: core
 
 Add indexing request for the given *user* and the *mailbox* to the
 indexer queue. It works the same as the **doveadm index -q** command.
+The request carries the trace id and the `doveadm_command` span id of the
+command, so the indexing belongs to the trace of the command.
 
 **-h**
 :   Add the indexing request to the head of the queue. By default the

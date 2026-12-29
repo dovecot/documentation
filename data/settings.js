@@ -6403,7 +6403,7 @@ Creates a new event exporter. The filter name refers to the
 	event_exporter_driver: {
 		tags: [ 'event-export' ],
 		values: setting_types.ENUM,
-		values_enum: [ 'log', 'file', 'unix', 'http-post', 'drop' ],
+		values_enum: [ 'log', 'file', 'unix', 'http-post', 'drop', 'opentelemetry' ],
 		default: 'log',
 		seealso: [ '[[link,event_export_drivers]]' ],
 		text: `
@@ -6475,6 +6475,122 @@ Timeout when connecting to unix socket with
 		seealso: [ 'event_exporter_unix_connect_timeout' ],
 		text: `
 Path to event unix socket with [[setting,event_exporter_driver,unix]].`
+	},
+
+	event_exporter_opentelemetry_url: {
+		added: {
+			settings_event_exporter_opentelemetry_added: false,
+		},
+		tags: [ 'event-export' ],
+		values: setting_types.STRING,
+		default: 'http://localhost:4318',
+		seealso: [ '[[link,event_export_opentelemetry]]',
+			   'event_exporter_opentelemetry_emit_logs' ],
+		text: `
+Base URL of the OTLP/HTTP collector when using
+[[setting,event_exporter_driver,opentelemetry]]. The exporter POSTs
+spans to \`<url>/v1/traces\` and (when
+[[setting,event_exporter_opentelemetry_emit_logs]] is enabled) log
+records to \`<url>/v1/logs\`. The wire format and
+\`Content-Type\` are selected by [[setting,event_exporter_format]]:
+
+* \`protobuf\` → \`application/x-protobuf\` (OTLP/HTTP+protobuf binary)
+* \`json\` → \`application/json\` (OTLP/HTTP+JSON, proto3 ProtoJSON
+  canonical encoding)
+
+Spans and log records use the same format and are sent in batches, see
+[[setting,event_exporter_opentelemetry_flush_interval]].
+
+Only OTLP/HTTP is implemented. OTLP/gRPC is not supported; point this
+setting at a collector that accepts OTLP/HTTP (the OpenTelemetry
+Collector, Jaeger v2, Grafana Tempo, etc.).`
+	},
+
+	event_exporter_opentelemetry_emit_spans: {
+		added: {
+			settings_event_exporter_opentelemetry_added: false,
+		},
+		tags: [ 'event-export' ],
+		values: setting_types.BOOLEAN,
+		default: 'yes',
+		seealso: [ '[[link,event_export_opentelemetry]]',
+			   'event_exporter_opentelemetry_emit_logs' ],
+		text: `
+When enabled (the default), the exporter emits OTLP Spans to
+\`<url>/v1/traces\`. Disable only when you want the exporter to
+ship log records exclusively (set together with
+[[setting,event_exporter_opentelemetry_emit_logs,yes]]).`
+	},
+
+	event_exporter_opentelemetry_emit_logs: {
+		added: {
+			settings_event_exporter_opentelemetry_added: false,
+		},
+		tags: [ 'event-export' ],
+		values: setting_types.BOOLEAN,
+		default: 'no',
+		seealso: [ '[[link,event_export_opentelemetry_logs]]',
+			   'event_exporter_opentelemetry_emit_spans' ],
+		text: `
+When enabled, the exporter emits an OTLP LogRecord to
+\`<url>/v1/logs\` for every matched event that carries a
+formatted log message (\`e_info()\`, \`e_warning()\`, \`e_error()\`,
+\`e_debug()\` call sites). The LogRecord shares its \`trace_id\` with the
+trace of the span it belongs to, and its \`span_id\` with that span, so
+collectors link logs and traces.
+
+Log records use the wire format selected by
+[[setting,event_exporter_format]], like spans. Severity is mapped to the OTel
+severity model (DEBUG=5, INFO=9, WARN=13, ERROR=17, FATAL=21;
+PANIC is sent as FATAL4=24).
+
+Enabling this setting opts the stats process into receiving the
+formatted message text from each dovecot service; the wire cost is
+zero when the corresponding metric's filter does not match an event.`
+	},
+
+	event_exporter_opentelemetry_flush_interval: {
+		added: {
+			settings_event_exporter_opentelemetry_added: false,
+		},
+		tags: [ 'event-export' ],
+		values: setting_types.TIME_MSECS,
+		default: '5 secs',
+		seealso: [ 'event_exporter_opentelemetry_flush_count' ],
+		text: `
+Spans and log records are sent at the latest this long after the first one
+was queued, even when [[setting,event_exporter_opentelemetry_flush_count]] has
+not been reached. Must not be \`0\`.`
+	},
+
+	event_exporter_opentelemetry_flush_count: {
+		added: {
+			settings_event_exporter_opentelemetry_added: false,
+		},
+		tags: [ 'event-export' ],
+		values: setting_types.UINT,
+		default: 512,
+		seealso: [ 'event_exporter_opentelemetry_flush_interval',
+			   'event_exporter_opentelemetry_max_pending_requests' ],
+		text: `
+Spans and log records are sent as soon as this many are queued, without
+waiting for [[setting,event_exporter_opentelemetry_flush_interval]]. Spans and
+log records are queued separately. Must not be \`0\`.`
+	},
+
+	event_exporter_opentelemetry_max_pending_requests: {
+		added: {
+			settings_event_exporter_opentelemetry_added: false,
+		},
+		tags: [ 'event-export' ],
+		values: setting_types.UINT,
+		default: 4,
+		seealso: [ 'event_exporter_opentelemetry_flush_count' ],
+		text: `
+Maximum number of export requests that can be waiting for the collector's
+response. Spans and log records share this limit. While this many requests
+are pending, a further batch is dropped and an error is logged with the
+number of dropped records. Must not be \`0\`.`
 	},
 
 	execute: {
@@ -7070,6 +7186,24 @@ defaults.`
 Time to wait for TCP connect and SSL handshake to finish for the first
 connection before trying the next IP in parallel. \`0\` = wait until current
 connection attempt finishes.`
+	},
+
+	http_client_trace_context: {
+		tags: [ 'http', 'http_client' ],
+		values: setting_types.BOOLEAN,
+		default: 'no',
+		added: {
+			trace_context_added: false,
+		},
+		seealso: [ '[[link,event_export_opentelemetry]]' ],
+		text: `
+Send a W3C \`traceparent\` header with each request, carrying the trace id
+and span id of the event the request was made under. A request that sets its
+own \`traceparent\` header keeps it. Requests made under an event without a
+trace id or a span id carry no header.
+
+The header lets the receiving service continue the same trace. It also
+reveals the trace id to the server, so enable it only for servers you trust.`
 	},
 
 	http_client_user_agent: {
@@ -8690,6 +8824,15 @@ and authentication checks.
 Client connections from trusted networks are also treated as secured unless
 [[setting,ssl,required]]. Plaintext authentication is always allowed for
 [[link,secured_connections]] ([[setting,auth_allow_cleartext]] is ignored).
+
+[[added,trace_context_added]] The trace context sent by a trusted client is
+used as the trace of the session: the trace id and parent span id of an IMAP,
+POP3, submission or LMTP proxy, and the W3C \`traceparent\` header of an HTTP
+request, such as a [[link,doveadm_http_api]] request. The HTTP servers read
+this setting as well, so a network that is trusted for a proxy is also trusted
+to send the \`traceparent\` header. From other addresses it is ignored. An
+entry that is not a valid network is skipped and logged once at startup; the
+other entries still apply. See [[link,event_export_opentelemetry]].
 
 Localhost connections are secured by default, but they are not
 trusted by default. If you want localhost to be trusted, it needs to be
@@ -10718,6 +10861,76 @@ includes nothing and the exported event will be empty (i.e. \`{}\` in JSON).`
 		text: `
 Human-readable description of the metric. This is included in the HELP text
 sent to OpenMetrics.`
+	},
+
+	metric_export_sample_by: {
+		added: {
+			settings_metric_export_sample_by_added: false,
+		},
+		tags: [ 'metrics' ],
+		values: setting_types.NAMED_LIST_FILTER,
+		seealso: [ '[[link,stats_sample_by]]',
+			   'metric_export_sample_by_field',
+			   'metric_export_sample_by_percent' ],
+		text: `
+Defines a [[link,stats_sample_by,sampling rule]] that decides whether an
+event matching this metric is forwarded to the
+[[setting,metric_exporter]]. The filter name refers to the
+[[setting,metric_export_sample_by_field]] setting, so
+\`metric_export_sample_by session { percent = 10 }\` samples by \`session\`
+without a \`field\` line.
+
+Multiple [[setting,metric_export_sample_by]] blocks combine with AND
+semantics: an event is exported only if every rule passes. Sampling is
+deterministic: events that share the same field value are always sampled
+in or out together. Statistics counters are unaffected; sampling applies
+only to exported events.`
+	},
+
+	metric_export_sample_by_field: {
+		added: {
+			settings_metric_export_sample_by_added: false,
+		},
+		tags: [ 'metrics' ],
+		values: setting_types.STRING,
+		seealso: [ '[[link,stats_sample_by]]',
+			   'metric_export_sample_by',
+			   'metric_export_sample_by_percent' ],
+		text: `
+Name of the event field whose value is hashed to make the sampling
+decision. The default is the name of the
+[[setting,metric_export_sample_by]] block. A common choice is \`session\`,
+which causes every event in the same session to be sampled in or out
+together.
+
+The value \`trace_id\` always uses the trace id of the event; an event field named
+\`trace_id\` is not looked up. Sampling by \`trace_id\` keeps every event of a
+trace together, including events of other systems sharing the trace id (a
+\`traceparent\` header from a trusted network, or IMAP \`ID\` / \`XCLIENT\` from a
+trusted proxy). It also keeps a \`doveadm\` command whole: the command's own
+events have no \`session\` field, so sampling by \`session\` drops them.
+
+An event without the field, or for \`trace_id\` without a trace id, is dropped
+from the export.`
+	},
+
+	metric_export_sample_by_percent: {
+		added: {
+			settings_metric_export_sample_by_added: false,
+		},
+		tags: [ 'metrics' ],
+		values: setting_types.STRING,
+		default: '100',
+		seealso: [ '[[link,stats_sample_by]]',
+			   'metric_export_sample_by',
+			   'metric_export_sample_by_field' ],
+		text: `
+Percentage of distinct field values that are exported. The valid range is
+\`0.001\`..\`100\`; \`0\` is rejected. The default \`100\` exports every event,
+which makes the [[setting,metric_export_sample_by]] block a no-op.
+
+For example, \`percent = 10\` exports approximately 10% of distinct field
+values, and \`percent = 0.5\` exports approximately 0.5%.`
 	},
 
 	oauth2: {

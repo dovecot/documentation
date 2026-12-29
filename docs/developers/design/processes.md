@@ -152,3 +152,47 @@ There are also various other processes commonly used:
 * imap-hibernate: IDLEing imap connections can be moved to hibernation processes
 * indexer and indexer-worker: For full text search indexing
 * stats: Tracking statistics
+
+## Indexer Protocols
+
+A mail process that wants a mailbox to be indexed (for example for the fts
+plugin), `doveadm index -q` and `doveadm indexer add` queue the request to
+the indexer process with a line sent to its UNIX socket. The indexer then
+sends each queued request to an `indexer-worker` process.
+
+### Indexer Client
+
+The `indexer-client` protocol version is 1.1, and the clients announce 1.1
+too. [[added,trace_context_added]] A client that announces 1.0 and doesn't
+send the trace fields is still accepted, so the clients and the indexer can
+be upgraded in any order.
+
+```
+APPEND<TAB><tag><TAB><user><TAB><mailbox>[<TAB><max recent>[<TAB><session id>[<TAB><trace id><TAB><parent span id>]]]
+```
+
+`PREPEND` has the same fields and puts the request at the head of the queue.
+The session id is empty if the client has none. The two last fields are the
+trace id and the id of the client's span that is the parent of the indexing
+spans. They are used only if the session id field is present. The client
+sends them only if its event has a trace id, and the parent span id may be
+empty. The indexer ignores an invalid trace id or span
+id, and an older indexer ignores the fields.
+
+Requests for the same mailbox are merged. The merged request keeps the trace
+of the first request, and the traces of the later ones are lost. The indexer
+doesn't generate a trace id.
+
+### Indexer Worker
+
+The indexer sends a request to an `indexer-worker` as:
+
+```
+<user><TAB><mailbox><TAB><session id><TAB><max recent><TAB><flags>[<TAB><trace id><TAB><parent span id>]
+```
+
+The `indexer-worker` protocol version is 1.1. [[added,trace_context_added]]
+The request has 5 fields for a worker that announces version 1.0, and 7 for
+version 1.1 or newer; the two trace fields are then empty if the request has
+no trace. The worker accepts both. If the request has no trace, the worker
+generates a new trace id for it. A worker creates a span for each request.

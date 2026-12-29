@@ -8,7 +8,7 @@ dovecotlinks:
 # Dovecot Dict Protocol
 
 ::: info
-This document describes Dovecot Dict protocol v4.
+This document describes Dovecot Dict protocol v4.1.
 :::
 
 Dovecot's dict protocol is a line based protocol between the dict client and
@@ -89,6 +89,9 @@ Currently, Dovecot's client and server check that they support the same major
 version number. Minor version is not currently checked and can differ between
 client and server.
 
+The minor version is `1` since protocol v4.1, which adds the optional
+[trace context](#trace-context) fields.
+
 Other dict commands and their line format is described as follows.
 
 ## `LOOKUP` Command
@@ -96,7 +99,7 @@ Other dict commands and their line format is described as follows.
 Used to lookup a key value from dict.
 
 ```
-C: L<key>TAB<user>
+C: L<key>TAB<user>[TAB<trace id>TAB<parent span id>]
 ```
 
 | Result Status | Status Short Name | Description |
@@ -111,7 +114,7 @@ C: L<key>TAB<user>
 Used to iterate over a key path.
 
 ```
-C: I<flags>TAB<max rows>TAB<path>TAB<user>
+C: I<flags>TAB<max rows>TAB<path>TAB<user>[TAB<trace id>TAB<parent span id>]
 ```
 
 The iteration flag is a integer with following options, which can be `OR`ed
@@ -139,8 +142,17 @@ Possible responses include:
 Begins a dict transaction with the given ID.
 
 ```
-C: B<id>TAB<user>
+C: B<id>TAB<user>TAB<expire secs>[TAB<trace id>TAB<parent span id>]
 ```
+
+The `<expire secs>` field is `0` if the transaction has no expiration.
+
+::: warning
+The trace fields of `BEGIN` come after `<expire secs>`, not after `<user>`.
+A server of an older version reads the third field as `<expire secs>` and
+fails the transaction if it isn't a number.
+:::
+
 Note that transactions commands don't have replies with the exception of `COMMIT`.
 After a transaction is successfully started, transaction operations i.e.
 `SET`, `UNSET`, `ATOMIC_INC`, and `TIMESTAMP` can be used.
@@ -216,3 +228,30 @@ driver does anything with this.
 ```
 C: T<transaction id>TAB<sec>TAB<nsec>
 ```
+
+## Trace Context
+
+[[added,trace_context_added]] The `LOOKUP`, `ITERATE` and `BEGIN` commands
+can have two optional fields at the end of the line, after all the other
+fields:
+
+| Field | Description |
+| ----- | ----------- |
+| `<trace id>` | The trace id of the client's operation, 32 hexadecimal characters. An empty field means that there is no trace. |
+| `<parent span id>` | The id of the client's span that is the parent of the server's spans, 16 hexadecimal characters. May be empty. |
+
+The client sends the fields only if its event has a trace id, so a client
+without a trace sends the same lines as before. A server that doesn't know
+the fields ignores them.
+
+The server continues the trace of the command: its events and the events of
+the dict it proxies to belong to the trace, with the given span as the
+parent. If the command has no valid trace id, the server generates a new trace
+id for it. An invalid trace id or span id is ignored and the command is served
+as if the fields were not sent.
+
+The trace of `BEGIN` is used for the whole transaction. The `SET`, `UNSET`,
+`ATOMIC_INC`, `TIMESTAMP`, `COMMIT` and `ROLLBACK` commands don't have the
+fields, and the server never generates a new trace for them.
+
+See [[link,event_export_opentelemetry]] for more information about traces.

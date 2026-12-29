@@ -3,6 +3,9 @@ layout: doc
 title: Logging
 dovecotlinks:
   logging: logging
+  logging_trace_id:
+    hash: trace-ids
+    text: "Logging: Trace Ids"
 ---
 
 # Dovecot Logging
@@ -145,6 +148,50 @@ they might try to exploit it in some ways, so the less they know the better.
 
 The real error message is written to the error log file. The timestamp is
 meant for you to help you find it.
+
+## Trace Ids
+
+[[added,trace_context_added]] Error, fatal and panic log lines end with the
+trace id of the request they belong to, as `(trace-id: <id>)` after a space.
+The id is 32 lowercase hexadecimal characters:
+
+```
+Jan 01 12:00:00 imap(user@example.com)<1234><session>: Error: Failed to open the mailbox (trace-id: 4bf92f3577b34da6a3ce929d0e0e4736)
+```
+
+The trace id is the same `trace_id` that the exported events have, see
+[[link,event_export_opentelemetry]]. It ties a log line to the other log lines
+of the same session or command, including those of other processes, and to
+the spans and log records in an OpenTelemetry collector.
+
+* Only error, fatal and panic lines have it. Warning, info and debug lines
+  never do.
+* A line without a trace id is logged as before.
+* The suffix is not part of the log message that the event exporters get. The
+  OpenTelemetry exporter sends the trace id as the trace id of the span and of
+  the log record. The `json` and `tab-text` formats don't include it.
+* [[doveadm,log errors]] shows the suffix, because it is part of the logged
+  line.
+
+Which processes have a trace id, and for what, is described in
+[[link,event_design_trace_ids]]. Lines without the suffix:
+
+* The master, config and log processes generate no trace of their own, so
+  their lines have no suffix. The log process doesn't add the suffix to the
+  lines it receives from other processes either; it is already in them.
+* `doveadm` run on the command line: its errors have no suffix, wherever they
+  are logged. `doveadm-server` errors, such as those of
+  [[link,doveadm_http_api]] commands, have it.
+
+The stats process generates no trace of its own either. An error that it logs
+while handling an event sent from an IMAP command or an indexer-worker request
+has the trace id of that request.
+
+::: warning
+Any tool that reads Dovecot's log lines and expects an error line to end in
+the message, such as a regular expression anchored with `$`, needs to be
+adjusted: the trace id is now the last thing on the line.
+:::
 
 ## Logging Verbosity
 
