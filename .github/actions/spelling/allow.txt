@@ -34,6 +34,7 @@ lto
 mharden
 mmaped
 mtls
+nfc
 ond
 onlinedocs
 ostream
@@ -43,6 +44,7 @@ plugins
 postgre
 Postgre
 postgres
+RDNs
 retpoline
 retuns
 rfill

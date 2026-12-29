@@ -25,6 +25,10 @@ See [[link,lua]].
 This component registers two providers. Note that these providers have very
 limited functionality at this moment.
 
+The returned string is used byte for byte. To handle it as text normalized to
+Unicode NFC, add the `text` filter, e.g. `%{user | lua_call('get_home') | text}`.
+See [[link,settings_variables]].
+
 ### `%{lua_file(<path>,<function>,...)}`
 
 Executes the script at given path, and if it's successful, use the string
