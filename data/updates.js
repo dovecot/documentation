@@ -96,6 +96,7 @@ export const updates = {
 	process_title_imap_process: '2.4.0',
 	process_title_initializing: '2.4.0',
 	process_title_mail_processes: '2.4.0',
+	proxy_haproxy_added: '2.4.7',
 	proxy_no_multiplex_added: '2.4.0',
 	push_notification_ox_mailbox: '2.4.6',
 	quota_maildir_driver_removed: '2.4.0',

@@ -153,6 +153,68 @@ IMAP/POP3 proxying never sends the `ID/XCLIENT` command to remote. This can be
 used when proxying to remote servers that shouldn't see the clients' original
 IP addresses or other information.
 
+### `proxy_haproxy`
+
+[[added,proxy_haproxy_added]]
+
+Send a PROXY protocol v2 header to the destination server when connecting.
+The destination server then sees the client's original IP address and port,
+and the TLS details of the client connection, instead of the proxy's.
+
+The header is sent first on the connection, before any TLS handshake with the
+destination server.
+
+The destination server's [[setting,inet_listener]] must have
+[[setting,inet_listener_haproxy,yes]] set, and its
+[[setting,haproxy_trusted_networks]] must include the proxy's IP address.
+See [[link,haproxy]].
+
+::: warning
+The header is sent even if the destination listener is not flagged `haproxy`.
+The destination then reads it as the start of the protocol and the login
+fails. An IMAP destination, for example, replies with
+`* BAD Error in IMAP command received by server.` lines followed by
+`* BYE Too many invalid IMAP commands.` and logs
+`Login aborted: Too many invalid commands`. The proxy logs
+`Disconnected by server: Connection closed`, retries as described below and
+then fails the login.
+:::
+
+This applies to proxying via login processes and doveadm, not to lmtp. For
+doveadm the header carries only the addresses and ports, not the details below.
+
+This field and `proxy_not_trusted` are independent. `proxy_haproxy` does not
+stop the proxy from sending `ID/XCLIENT`, and `proxy_not_trusted` does not stop
+the header. The destination server trusts the header through
+[[setting,haproxy_trusted_networks]], and `ID/XCLIENT` through
+[[setting,login_trusted_networks]].
+
+The header carries the following about the client's connection to the proxy.
+It does not describe the proxy's connection to the destination server, which
+has its own TLS settings (see [SSL](#ssl)).
+
+* Source and destination IP addresses and ports of the client's connection.
+* TLS details, only if the client connected with TLS (including STARTTLS):
+  * That TLS is in use, whether the client presented a valid certificate and
+    the verification result.
+  * The client certificate's username, taken from the field set by
+    [[setting,ssl_server_cert_username_field]]. It is sent only for a valid
+    certificate.
+  * The TLS protocol version and cipher. These are not sent if TLS was
+    terminated by an upstream [[link,haproxy]]; the certificate details
+    that HAProxy forwarded are passed on instead.
+* The TLS server name (SNI) that the client requested, or the one forwarded
+  by HAProxy, if there is one. It is left out when there is none.
+
+If the header cannot be built or written, the proxy logs
+`haproxy header build failed` or `write(haproxy header) failed` and treats it
+as a failed connection to the destination server. It retries like it does for
+any other connection failure, see [[setting,login_proxy_max_reconnects]] and
+[[setting,login_proxy_timeout]]. When the retries run out, the login fails with
+a temporary error; IMAP clients get
+`NO [UNAVAILABLE] Account is temporarily unavailable.` For doveadm the error
+is logged as `haproxy emit failed` and the connection is dropped.
+
 ## SSL
 
 You can use SSL/TLS connection to destination server by returning:
