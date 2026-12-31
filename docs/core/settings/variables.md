@@ -108,6 +108,7 @@ Bytes output type indicates that the output will be tagged as binary output. Sub
 | `decrypt(key=bytes, iv=bytes, raw=boolean, algorithm=string)` | Any | Any | Decrypts given input, see [cryptography support](#cryptography-support). |
 | `decrypt(key=string, salt=string, rounds=number, raw=boolean, hash=string, algorithm=string)` | Any | Any | Decrypts given input, see [cryptography support](#cryptography-support). |
 | `default(value)` | String | String | Replace empty or missing input with value. Clears missing variable error. If no value is provided, empty string is used. |
+| `dn_attr(name, nth)` | String | String | Returns the value of the nth attribute of type `name` from an [[rfc,4514]] distinguished name. Zero based, default 0, negative values are looked relative to end of list; see [distinguished name attributes](#distinguished-name-attributes). [[added,variables_dn_attr_added]] |
 | `domain` | String | String | Provides domain part of user@domain value. |
 | `encrypt(key=bytes, iv=bytes, raw=boolean, algorithm=string)` | Any | Any | Encrypts given input, see [cryptography support](#cryptography-support). |
 | `encrypt(key=string, salt=string, rounds=number, raw=boolean, hash=string, algorithm=string)` | Any | Any | Encrypts given input, see [cryptography support](#cryptography-support). |
@@ -119,7 +120,7 @@ Bytes output type indicates that the output will be tagged as binary output. Sub
 | `hex(width)` | Number | Number | Convert base-10 number to base-16 number. If width is specified the result is truncated or padded with 0 to width. Negative width is applied after number. |
 | `if(left, operator, right, true, false)` | String | String | Evaluates given comparison and returns true or false value. See [conditionals](#conditionals). |
 | `if(operator, right, true, false)` | String | String | Evaluates given comparison against input value and retuns true or false value. |
-| `index(separator, nth)` | String | String | Returns nth element from separator separated string. Zero based. Negative values are looked relative to end of list. |
+| `index(separator, nth)` | String | String | Returns nth element from separator separated string. Zero based. Negative values are looked relative to end of list. If the only parameter is a literal number, it is `nth` and the separator is `,`: `index(1)` is `index(',', 1)`. [[changed,variables_index_position_changed]] |
 | `iso8601(tz=string)` | Number | String | Format a UNIX timestamp as an ISO 8601 / RFC 3339 date-time string, e.g. `2025-06-08T10:40:00Z`. The input may be a plain seconds value or the `<seconds>.<nanoseconds>` form from the [`time:unix`](#time-variables) provider; any fractional part is ignored. `tz` is `utc` (alias `gmt`, the default), which uses the `Z` suffix, or `local`, which uses a `+HH:MM`/`-HH:MM` offset. Fails if the timestamp is out of range. [[added,variables_timestamp_added]] |
 | `ldap_dn` | String | String | Converts any `.` into `,dc=`. For example `domain.com` converts into `domain,dc=com`. |
 | `lenumber` | Bytes | Number | Convert little-endian encoded input into a number. |
@@ -473,3 +474,44 @@ imapc {
 Stores imap client password securely so that it can be decrypted only if `SECRET_KEY` environment variable is provided.
 
 To easily generate an encrypted value, you can use [[doveadm,user,user -e "%{literal('value') | encrypt(key='secret')}"]].
+
+## Distinguished name attributes
+
+The `dn_attr(name, nth)` filter parses its input as an [[rfc,4514]]
+distinguished name (DN).
+
+- Attributes are counted in certificate order: the comma-separated RDNs in
+  reverse of the string order, and the attributes joined with `+` within one
+  RDN in their written order.
+- Type names match case-insensitively, except `uid`, `UID`, `mail` and `Mail`.
+  These are four different types, and each matches only in exactly that case.
+  The names are the ones OpenSSL uses, which differ from LDAP: `UID` is userId
+  and `uid` is uniqueIdentifier. Use the OID to be explicit, for example
+  `0.9.2342.19200300.100.1.1` for userId.
+- `CN`, `L`, `ST`, `O`, `OU`, `C`, `street`, `DC`, `UID`, `uid`, `mail`,
+  `Mail` and `emailAddress` also match by OID, such as `2.5.4.3` for `CN`.
+- Values are unescaped and returned NFC normalized. A `#hex` value
+  is decoded if it is a DER-encoded text string, such as UTF8String,
+  PrintableString, IA5String or BMPString.
+- The filter fails if:
+  - there is no such attribute,
+  - the input is not a valid DN or is binary,
+  - the value is a `#hex` value that is not a DER-encoded text string,
+  - the value is empty, or begins or ends with a space,
+  - the value contains control characters, or invisible characters such as
+    zero-width spaces and joiners, text direction marks and variation selectors,
+  - the value contains U+FFFD, which also stands for an escaped NUL or invalid
+    UTF-8.
+
+For `CN=user,OU=team,OU=people,O=example`, `dn_attr('OU')` returns `people`
+and `dn_attr('OU', -1)` returns `team`.
+
+::: warning
+Take care when the result is used as a username:
+
+- NFC normalization can turn a non-ASCII character into an ASCII one. For
+  example `CN=\E2\84\AA`, which is U+212A (KELVIN SIGN), gives the letter `K`.
+- `default` replaces every `dn_attr` failure listed above, not only a missing
+  attribute. With `dn_attr('CN') | default('guest')`, an invalid DN or a
+  rejected value also gives `guest`.
+:::
