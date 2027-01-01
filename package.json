@@ -13,7 +13,7 @@
     "node-html-parser": "^9.0.7",
     "pagefind": "^1.5.2",
     "remark-definition-list": "^2.0.1",
-    "remark-flexible-containers": "^1.5.8",
+    "remark-flexible-containers": "^1.5.9",
     "remark-gfm": "^4.0.1",
     "remark-man": "^9.0.0",
     "remark-parse": "^11.0.0",
